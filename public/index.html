@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Task Harbor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-grid"></div>
+
+    <main class="page-shell">
+      <section class="brand-panel card">
+        <p class="eyebrow">Task Harbor</p>
+        <h1>Una cabina visual para ordenar tu trabajo sin apagar la energia.</h1>
+        <p class="brand-copy">
+          Crea una cuenta, entra en tu tablero y convierte las tareas del dia en
+          un flujo claro: pendientes, en curso y listas.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-pill">
+            <span class="feature-value">Login real</span>
+            <p>Sesion segura por cookie y persistencia local.</p>
+          </article>
+          <article class="feature-pill">
+            <span class="feature-value">Tablero vivo</span>
+            <p>Estados, prioridades, fechas y edicion inmediata.</p>
+          </article>
+          <article class="feature-pill">
+            <span class="feature-value">Sin dependencias</span>
+            <p>Node puro para que el proyecto arranque al instante.</p>
+          </article>
+        </div>
+
+        <div class="brand-note">
+          <p>Ideal para empezar rapido en un repo vacio y seguir iterando.</p>
+        </div>
+      </section>
+
+      <section class="workspace-panel">
+        <div id="flash" class="flash" hidden></div>
+
+        <section id="authView" class="card auth-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Acceso</p>
+              <h2 id="authTitle">Inicia sesion</h2>
+            </div>
+            <div class="auth-switch">
+              <button
+                id="loginModeButton"
+                type="button"
+                class="mode-button active"
+              >
+                Entrar
+              </button>
+              <button
+                id="registerModeButton"
+                type="button"
+                class="mode-button"
+              >
+                Crear cuenta
+              </button>
+            </div>
+          </div>
+
+          <form id="authForm" class="stacked-form">
+            <label>
+              Usuario
+              <input
+                id="authUsername"
+                name="username"
+                autocomplete="username"
+                minlength="3"
+                maxlength="24"
+                required
+              />
+            </label>
+
+            <label>
+              Contrasena
+              <input
+                id="authPassword"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="6"
+                maxlength="64"
+                required
+              />
+            </label>
+
+            <button id="authSubmit" type="submit" class="primary-button">
+              Entrar al tablero
+            </button>
+          </form>
+
+          <p id="authHelp" class="support-copy">
+            Si es tu primera vez, cambia a "Crear cuenta" y quedara lista.
+          </p>
+        </section>
+
+        <section id="appView" class="app-shell" hidden>
+          <header class="card app-header">
+            <div>
+              <p class="section-kicker">Panel</p>
+              <h2 id="welcomeTitle">Hola</h2>
+            </div>
+            <button id="logoutButton" type="button" class="ghost-button">
+              Cerrar sesion
+            </button>
+          </header>
+
+          <section class="stats-grid">
+            <article class="card stat-card">
+              <span class="stat-label">Total</span>
+              <strong id="totalCount" class="stat-value">0</strong>
+            </article>
+            <article class="card stat-card">
+              <span class="stat-label">En foco</span>
+              <strong id="doingCount" class="stat-value">0</strong>
+            </article>
+            <article class="card stat-card">
+              <span class="stat-label">Listas</span>
+              <strong id="doneCount" class="stat-value">0</strong>
+            </article>
+            <article class="card stat-card">
+              <span class="stat-label">Urgentes</span>
+              <strong id="urgentCount" class="stat-value">0</strong>
+            </article>
+          </section>
+
+          <section class="card composer-card">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Captura rapida</p>
+                <h2 id="composerTitle">Nueva tarea</h2>
+              </div>
+              <button
+                id="cancelEditButton"
+                type="button"
+                class="ghost-button"
+                hidden
+              >
+                Cancelar edicion
+              </button>
+            </div>
+
+            <form id="taskForm" class="task-form">
+              <label class="span-2">
+                Titulo
+                <input
+                  id="taskTitle"
+                  name="title"
+                  maxlength="120"
+                  placeholder="Ej. Preparar propuesta para cliente"
+                  required
+                />
+              </label>
+
+              <label class="span-2">
+                Descripcion
+                <textarea
+                  id="taskDescription"
+                  name="description"
+                  rows="4"
+                  maxlength="800"
+                  placeholder="Anota contexto, entregables o el siguiente paso."
+                ></textarea>
+              </label>
+
+              <label>
+                Prioridad
+                <select id="taskPriority" name="priority">
+                  <option value="low">Baja</option>
+                  <option value="medium" selected>Media</option>
+                  <option value="high">Alta</option>
+                </select>
+              </label>
+
+              <label>
+                Fecha limite
+                <input id="taskDueDate" name="dueDate" type="date" />
+              </label>
+
+              <label>
+                Estado
+                <select id="taskStatus" name="status">
+                  <option value="todo" selected>Pendiente</option>
+                  <option value="doing">En curso</option>
+                  <option value="done">Lista</option>
+                </select>
+              </label>
+
+              <button id="taskSubmit" type="submit" class="primary-button">
+                Guardar tarea
+              </button>
+            </form>
+          </section>
+
+          <section class="card controls-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="section-kicker">Radar</p>
+                <h2>Filtra lo importante</h2>
+              </div>
+            </div>
+
+            <div class="filter-grid">
+              <label class="span-2">
+                Buscar
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Titulo o descripcion"
+                />
+              </label>
+
+              <label>
+                Estado
+                <select id="statusFilter">
+                  <option value="all">Todos</option>
+                  <option value="todo">Pendientes</option>
+                  <option value="doing">En curso</option>
+                  <option value="done">Listas</option>
+                </select>
+              </label>
+
+              <label>
+                Prioridad
+                <select id="priorityFilter">
+                  <option value="all">Todas</option>
+                  <option value="high">Alta</option>
+                  <option value="medium">Media</option>
+                  <option value="low">Baja</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="board" id="taskBoard">
+            <article class="card board-column">
+              <div class="column-header">
+                <p class="column-kicker">01</p>
+                <h3>Pendientes</h3>
+              </div>
+              <div id="todoColumn" class="task-list"></div>
+            </article>
+
+            <article class="card board-column">
+              <div class="column-header">
+                <p class="column-kicker">02</p>
+                <h3>En curso</h3>
+              </div>
+              <div id="doingColumn" class="task-list"></div>
+            </article>
+
+            <article class="card board-column">
+              <div class="column-header">
+                <p class="column-kicker">03</p>
+                <h3>Listas</h3>
+              </div>
+              <div id="doneColumn" class="task-list"></div>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-card-top">
+          <div>
+            <p class="task-priority-badge"></p>
+            <h4 class="task-title"></h4>
+          </div>
+          <button type="button" class="icon-button task-delete-button">
+            Eliminar
+          </button>
+        </div>
+
+        <p class="task-description"></p>
+
+        <div class="task-meta">
+          <span class="task-due-badge"></span>
+          <span class="task-updated-badge"></span>
+        </div>
+
+        <div class="task-actions">
+          <label class="inline-control">
+            Estado
+            <select class="task-status-select">
+              <option value="todo">Pendiente</option>
+              <option value="doing">En curso</option>
+              <option value="done">Lista</option>
+            </select>
+          </label>
+
+          <button type="button" class="secondary-button task-edit-button">
+            Editar
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
